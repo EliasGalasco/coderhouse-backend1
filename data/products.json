@@ -1,0 +1,13 @@
+[
+  {
+    "id": 1,
+    "status": true,
+    "thumbnails": [],
+    "title": "Laptop",
+    "description": "High performance laptop",
+    "code": "LP123",
+    "price": 1500,
+    "stock": 5,
+    "category": "Computers"
+  }
+]
