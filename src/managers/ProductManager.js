@@ -11,7 +11,7 @@ class ProductManager {
             const data = await fs.readFile(this.productsFilePath, 'utf-8');
             return JSON.parse(data);
         } catch (error) {
-            // If file doesn't exist or is empty, return empty array
+            // Si el archivo no existe o está vacío, retorna un array vacío
             return [];
         }
     }
@@ -28,12 +28,12 @@ class ProductManager {
     async addProduct(productData) {
         const products = await this.getProducts();
 
-        // Basic validation
+        // Validación básica
         if (!productData.title || !productData.description || !productData.code || !productData.price || !productData.stock || !productData.category) {
             throw new Error('Todos los campos son obligatorios excepto thumbnails');
         }
 
-        // Generate ID
+        // Generar ID
         const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
 
         const newProduct = {
@@ -56,7 +56,7 @@ class ProductManager {
             throw new Error('Producto no encontrado');
         }
 
-        // Prevent ID update
+        // Prevenir actualización del ID
         const { id: _, ...safeUpdates } = updates;
 
         products[index] = { ...products[index], ...safeUpdates };

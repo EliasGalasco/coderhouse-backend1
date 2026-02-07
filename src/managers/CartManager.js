@@ -18,7 +18,7 @@ class CartManager {
     async createCart() {
         const carts = await this.getCarts();
 
-        // Generate ID
+        // Generar ID
         const newId = carts.length > 0 ? Math.max(...carts.map(c => c.id)) + 1 : 1;
 
         const newCart = {
@@ -52,10 +52,10 @@ class CartManager {
         const existingProductIndex = cart.products.findIndex(p => p.product === productId);
 
         if (existingProductIndex !== -1) {
-            // Product exists, increment quantity
+            // El producto existe, incrementar cantidad
             cart.products[existingProductIndex].quantity += 1;
         } else {
-            // Product does not exist, add new
+            // El producto no existe, agregar nuevo
             cart.products.push({
                 product: productId,
                 quantity: 1

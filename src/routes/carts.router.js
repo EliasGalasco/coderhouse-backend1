@@ -29,13 +29,13 @@ router.post('/:cid/product/:pid', async (req, res) => {
         const cartId = parseInt(req.params.cid);
         const productId = parseInt(req.params.pid);
 
-        // Verify product existence
+        // Verificar existencia del producto
         await productManager.getProductById(productId);
 
         const updatedCart = await cartManager.addProductToCart(cartId, productId);
         res.json(updatedCart);
     } catch (error) {
-        // Distinguish between 404 and 500 could be better but sticking to simple error handling
+        // Distinguir entre 404 y 500 podría ser mejor, pero mantenemos manejo de errores simple
         res.status(404).json({ error: error.message });
     }
 });
